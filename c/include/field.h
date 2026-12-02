@@ -7,6 +7,7 @@
 
 struct FieldEntity {
     int type;
+    int valid;
 
     Vector2i posCell;
     Vector2 pos;
@@ -21,7 +22,7 @@ struct FieldPlayer {
 
 struct Field {
     Rectangle camera;
-    FieldEntity entityList[1024];
+    FieldEntity entityList[128];
     FieldPlayer player;
 };
 

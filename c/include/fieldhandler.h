@@ -3,6 +3,11 @@
 
 #include "includes.h"
 #include "types.h"
+#include "shape.h"
+
+void fieldEntityInit(GameVar*, FieldEntity*, Vector2i, int);
+void fieldEntityUpdate(GameVar*, Field*, FieldEntity*);
+void fieldEntityRender(GameVar*, Field*, FieldEntity*);
 
 void playerInit(GameVar*, Field*);
 void playerUpdate(GameVar*, Field*);

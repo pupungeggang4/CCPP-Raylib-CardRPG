@@ -13,6 +13,7 @@ void assetLoad(Asset* asset) {
     asset->texture[T_ARROW_DOWN] = LoadTexture("asset/image/arrow_down.png");
 
     asset->texture[T_ENTITY] = LoadTexture("asset/image/entity.png");
+    asset->texture[T_PLAYER] = LoadTexture("asset/image/player.png");
 }
 
 void assetDispose(Asset* asset) {

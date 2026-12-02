@@ -5,9 +5,9 @@ enum Boolean {FALSE, TRUE};
 enum Direction {LEFT, RIGHT, UP, DOWN};
 enum TextureName {
     T_MENU, T_MAP, T_INVENTORY, T_INTERACT, T_ARROW_LEFT, T_ARROW_RIGHT, T_ARROW_UP, T_ARROW_DOWN,
-    T_ENTITY
+    T_ENTITY, T_PLAYER
 };
-enum EntityType {E_PORTAL, E_SAVE, E_MONSTER};
+enum EntityType {E_PORTAL = 1, E_SAVE, E_MONSTER};
 enum SceneName {S_TITLE, S_FILE, S_FIELD, S_BATTLE};
 enum SceneStateName {ST_NORMAL, ST_INVENTORY, ST_MAP};
 
