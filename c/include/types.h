@@ -27,6 +27,12 @@ typedef struct Recti Recti;
 typedef struct FieldEntity FieldEntity;
 typedef struct FieldPlayer FieldPlayer;
 typedef struct Field Field;
+
+typedef struct Seq Seq;
+typedef struct Effect Effect;
+typedef struct Crystal Crystal;
+typedef struct Card Card;
+typedef struct Unit Unit;
 typedef struct Battle Battle;
 
 typedef struct SceneTitleVar SceneTitleVar;
