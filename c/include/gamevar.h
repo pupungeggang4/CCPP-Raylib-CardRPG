@@ -34,9 +34,8 @@ struct GameVar {
     int scene; int state; int menu; int sceneNext;
     Camera2D camera;
 
-    int keyPressed[4];
-    SaveData saveData[3];
-    int selectedSave;
+    int keyPressed[4]; int mouseDown; Vector2 mousePos;
+    SaveData saveData[3]; int selectedSave;
 
     SceneTitleVar sceneTitleVar;
     SceneFileVar sceneFileVar;

@@ -40,6 +40,7 @@ void sceneFieldRender(GameVar* gameVar) {
     drawTexture(asset.texture[T_ARROW_DOWN], uiField.buttonDown);
 
     if (gameVar->state == ST_INVENTORY) sceneInventoryRender(gameVar);
+    else if (gameVar->state == ST_SAVE) sceneWindowSaveRender(gameVar);
     if (gameVar->menu) sceneMenuFieldRender(gameVar);
 }
 
@@ -59,6 +60,8 @@ void sceneFieldKeyDown(GameVar* gameVar) {
             else if (IsKeyPressed(KEY_E)) playerInteract(gameVar, &gameVar->field);
         } else if (gameVar->state == ST_INVENTORY) {
             sceneInventoryKeyDown(gameVar);
+        } else if (gameVar->state == ST_SAVE) {
+            sceneWindowSaveKeyDown(gameVar);
         }
     }
 }
@@ -72,8 +75,11 @@ void sceneFieldMouseUp(GameVar* gameVar, Vector2 pos, int button) {
             if (CheckCollisionPointRec(pos, uiField.buttonMenu)) gameVar->menu = TRUE;
             if (gameVar->state == ST_NORMAL) {
                 if (CheckCollisionPointRec(pos, uiField.buttonInventory)) gameVar->state = ST_INVENTORY;
+                else if (CheckCollisionPointRec(pos, uiField.buttonInteract)) playerInteract(gameVar, &gameVar->field);
             } else if (gameVar->state == ST_INVENTORY) {
                 sceneInventoryMouseUp(gameVar, pos, button);
+            } else if (gameVar->state == ST_SAVE) {
+                sceneWindowSaveMouseUp(gameVar, pos, button);
             }
         }
     }

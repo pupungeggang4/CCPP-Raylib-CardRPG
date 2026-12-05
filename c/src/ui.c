@@ -33,6 +33,15 @@ UIInventory uiInventory = {
     {720, 40, 40, 40}, // buttonClose
 };
 
+UIWindowSave uiWindowSave = {
+    {160, 180, 480, 240}, // rect
+    {180, 200}, // textTitle
+    {180, 300, 160, 80}, // buttonYes
+    {200, 320}, // textYes
+    {460, 300, 160, 80}, // buttonNo
+    {480, 320}, // textNo
+};
+
 UIMenuField uiMenuField = {
     {160, 140, 480, 320}, // rect
     {180, 160}, // textPaused

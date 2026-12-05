@@ -30,6 +30,10 @@ void sceneMapRender(GameVar*);
 void sceneMapMouseUp(GameVar*, Vector2, int);
 void sceneMapKeyDown(GameVar*);
 
+void sceneWindowSaveRender(GameVar*);
+void sceneWindowSaveMouseUp(GameVar*, Vector2, int);
+void sceneWindowSaveKeyDown(GameVar*);
+
 void sceneBattleReady(GameVar*);
 void sceneBattleUpdate(GameVar*);
 void sceneBattleRender(GameVar*);

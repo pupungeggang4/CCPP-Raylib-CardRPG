@@ -9,9 +9,10 @@ enum TextureName {
 };
 enum EntityType {E_PORTAL = 1, E_SAVE, E_MONSTER};
 enum SceneName {S_TITLE, S_FILE, S_FIELD, S_BATTLE};
-enum SceneStateName {ST_NORMAL, ST_INVENTORY, ST_MAP};
+enum SceneStateName {ST_NORMAL, ST_INVENTORY, ST_MAP, ST_SAVE};
 
 typedef struct Asset Asset;
+
 typedef struct UITitle UITitle;
 typedef struct UIField UIField;
 typedef struct UIFile UIFile;

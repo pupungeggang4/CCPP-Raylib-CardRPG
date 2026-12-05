@@ -75,6 +75,7 @@ extern UIFile uiFile;
 extern UIBattle uiBattle;
 extern UIInventory uiInventory;
 extern UIMap uiMap;
+extern UIWindowSave uiWindowSave;
 extern UIBattle uiBattle;
 extern UIMenuField uiMenuField;
 extern UIMenuBattle uiMenuBattle;

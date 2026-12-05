@@ -1,6 +1,7 @@
 #include "shape.h"
 #include "save.h"
 #include "gamevar.h"
+#include "field.h"
 
 void saveInit(GameVar* gameVar) {
     char fileList[3][32] = {"save/save1.dat", "save/save2.dat", "save/save3.dat"};
@@ -19,7 +20,7 @@ void saveInit(GameVar* gameVar) {
 void saveRead(GameVar* gameVar) {
     char fileList[3][32] = {"save/save1.dat", "save/save2.dat", "save/save3.dat"};
     for (int i = 0; i < 3; i++) {
-        SaveData* save = gameVar->saveData[i];
+        SaveData* save = &gameVar->saveData[i];
         FILE *fp = fopen(fileList[i], "r");
         fscanf(fp, "%d", &save->valid);
         if (save->valid) {
@@ -33,12 +34,24 @@ void saveRead(GameVar* gameVar) {
 }
 
 void saveLoad(GameVar* gameVar, int index) {
+    FieldPlayer* player = &gameVar->field.player;
+    SaveData* save = &gameVar->saveData[index];
+
+    player->posCell.x = save->posCell.x; player->posCell.y = save->posCell.y;
+    player->pos.x = player->posCell.x * 40; player->pos.y = player->posCell.y * 40;
+}
+
+void saveNew(GameVar *gameVar, int index) {
+    SaveData* save = &gameVar->saveData[index];
+
+    save->valid = TRUE;
+    save->posCell.x = 0; save->posCell.y = 0;
 }
 
 void saveWrite(GameVar* gameVar) {
     char fileList[3][32] = {"save/save1.dat", "save/save2.dat", "save/save3.dat"};
     for (int i = 0; i < 3; i++) {
-        SaveData* save = gameVar->saveData[i];
+        SaveData* save = &gameVar->saveData[i];
         FILE *fp = fopen(fileList[i], "w");
         fprintf(fp, "%d\n", save->valid);
         if (save->valid) {
@@ -52,4 +65,8 @@ void saveWrite(GameVar* gameVar) {
 }
 
 void saveCopy(GameVar* gameVar, int index) {
+    FieldPlayer* player = &gameVar->field.player;
+    SaveData* save = &gameVar->saveData[index];
+
+    save->posCell.x = player->posCell.x; save->posCell.y = player->posCell.y;
 }

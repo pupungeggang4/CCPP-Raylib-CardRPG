@@ -2,6 +2,7 @@
 
 #include "ui.h"
 #include "render.h"
+#include "save.h"
 
 #include "gamevar.h"
 
@@ -33,6 +34,11 @@ void sceneFileKeyDown(GameVar* gameVar) {
     else if (IsKeyPressed(KEY_ENTER)) {
         gameVar->sceneNext = S_FIELD;
         gameVar->selectedSave = sceneVar->selected;
+        if (!gameVar->saveData[gameVar->selectedSave].valid) {
+            saveNew(gameVar, gameVar->selectedSave);
+        } else {
+            saveLoad(gameVar, gameVar->selectedSave);
+        }
     }
 }
 
@@ -42,6 +48,11 @@ void sceneFileMouseUp(GameVar* gameVar, Vector2 pos, int button) {
             if (CheckCollisionPointRec(pos, uiFile.buttonFile[i])) {
                 gameVar->sceneNext = S_FIELD;
                 gameVar->selectedSave = i;
+                if (!gameVar->saveData[gameVar->selectedSave].valid) {
+                    saveNew(gameVar, gameVar->selectedSave);
+                } else {
+                    saveLoad(gameVar, gameVar->selectedSave);
+                }
             }
         }
     }

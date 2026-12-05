@@ -1,3 +1,4 @@
+#include "ui.h"
 #include "asset.h"
 
 #include "render.h"
@@ -46,6 +47,8 @@ void playerUpdate(GameVar* gameVar, Field* field) {
 
 void playerMove(GameVar* gameVar, Field* field) {
     FieldPlayer *player = &field->player;
+    Rectangle* moveButton[4] = {&uiField.buttonLeft, &uiField.buttonRight, &uiField.buttonUp, &uiField.buttonDown};
+    Vector2 mousePos = Vector2Scale(GetMousePosition(), 1 / gameVar->camera.zoom);
 
     if (player->moving) {
         player->movedDistance += player->speed * gameVar->dt;
@@ -57,16 +60,27 @@ void playerMove(GameVar* gameVar, Field* field) {
         }
     }
     if (!player->moving) {
+        int selectedDirection = -1;
         for (int i = 0; i < 4; i++) {
             if (gameVar->keyPressed[i]) {
                 player->facing = i;
                 // If player can move
-                player->posCell.x += direction[i][0]; player->posCell.y += direction[i][1];
-                player->movingDirection = i;
-                player->moving = TRUE;
-                player->movedDistance = 0;
+                selectedDirection = i;
                 break;
             }
+            if (gameVar->mouseDown) {
+                if (CheckCollisionPointRec(mousePos, *moveButton[i])) {
+                    // If player can move
+                    selectedDirection = i;
+                    break;
+                }
+            }
+        }
+        if (selectedDirection > -1) {
+            player->posCell.x += direction[selectedDirection][0]; player->posCell.y += direction[selectedDirection][1];
+            player->movingDirection = selectedDirection;
+            player->moving = TRUE;
+            player->movedDistance = 0;
         }
     }
 }
@@ -79,6 +93,15 @@ void playerInteract(GameVar* gameVar, Field* field) {
         if (monster->valid) {
             if (player->posCell.x == monster->posCell.x && player->posCell.y == monster->posCell.y) {
                 gameVar->sceneNext = S_BATTLE;
+            }
+        }
+    }
+
+    for (int i = 0; i < 128; i++) {
+        FieldEntity* entity = &field->entityList[i];
+        if (entity->valid) {
+            if (player->posCell.x == entity->posCell.x && player->posCell.y == entity->posCell.y) {
+                if (entity->type == E_SAVE) gameVar->state = ST_SAVE;
             }
         }
     }

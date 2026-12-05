@@ -7,6 +7,7 @@
 void saveInit(GameVar*);
 void saveRead(GameVar*);
 void saveLoad(GameVar*, int);
+void saveNew(GameVar*, int);
 void saveWrite(GameVar*);
 void saveCopy(GameVar*, int);
 
