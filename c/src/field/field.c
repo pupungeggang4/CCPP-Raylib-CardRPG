@@ -71,6 +71,19 @@ void playerMove(GameVar* gameVar, Field* field) {
     }
 }
 
+void playerInteract(GameVar* gameVar, Field* field) {
+    FieldPlayer *player = &field->player;
+
+    for (int i = 0; i < 128; i++) {
+        FieldEntity* monster = &field->monsterList[i];
+        if (monster->valid) {
+            if (player->posCell.x == monster->posCell.x && player->posCell.y == monster->posCell.y) {
+                gameVar->sceneNext = S_BATTLE;
+            }
+        }
+    }
+}
+
 void playerRender(GameVar* gameVar, Field* field) {
     FieldPlayer* player = &field->player;
     Rectangle rect = {
@@ -90,10 +103,12 @@ void fieldInit(GameVar* gameVar, Field* field) {
     for (int i = 0; i < 128; i++) {
         FieldEntity entity = {0};
         field->entityList[i] = entity;
+        FieldEntity monster = {0};
+        field->monsterList[i] = monster;
     }
     fieldEntityInit(gameVar, &field->entityList[0], (Vector2i){-5, 0}, E_PORTAL);
     fieldEntityInit(gameVar, &field->entityList[1], (Vector2i){5, 0}, E_SAVE);
-    fieldEntityInit(gameVar, &field->entityList[2], (Vector2i){0, -5}, E_MONSTER);
+    fieldEntityInit(gameVar, &field->monsterList[0], (Vector2i){0, -5}, E_MONSTER);
 }
 
 void fieldUpdate(GameVar* gameVar, Field* field) {
@@ -101,9 +116,14 @@ void fieldUpdate(GameVar* gameVar, Field* field) {
 }
 
 void fieldRender(GameVar* gameVar, Field* field) {
+    FieldPlayer* player = &field->player;
+    field->camera.x = player->pos.x; field->camera.y = player->pos.y;
     for (int i = 0; i < 128; i++) {
         if (field->entityList[i].valid) {
             fieldEntityRender(gameVar, field, &field->entityList[i]);
+        }
+        if (field->monsterList[i].valid) {
+            fieldEntityRender(gameVar, field, &field->monsterList[i]);
         }
     }
     playerRender(gameVar, field);

@@ -3,6 +3,7 @@
 
 #include "includes.h"
 #include "types.h"
+#include "shape.h"
 #include "field.h"
 
 struct SceneTitleVar {
@@ -22,13 +23,20 @@ struct SceneBattleVar {
     int selected;
 };
 
+struct SaveData {
+    int valid;
+    Vector2i posCell;
+};
+
 struct GameVar {
     int running; int width; int height; float aspRatio;
     float dt;
     int scene; int state; int menu; int sceneNext;
     Camera2D camera;
 
-    int keyPressed[4]; 
+    int keyPressed[4];
+    SaveData saveData[3];
+    int selectedSave;
 
     SceneTitleVar sceneTitleVar;
     SceneFileVar sceneFileVar;

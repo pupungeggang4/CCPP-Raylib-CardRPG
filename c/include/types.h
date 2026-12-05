@@ -17,6 +17,7 @@ typedef struct UIField UIField;
 typedef struct UIFile UIFile;
 typedef struct UIInventory UIInventory;
 typedef struct UIMap UIMap;
+typedef struct UIWindowSave UIWindowSave;
 typedef struct UIBattle UIBattle;
 typedef struct UIMenuField UIMenuField;
 typedef struct UIMenuBattle UIMenuBattle;
@@ -39,6 +40,7 @@ typedef struct SceneTitleVar SceneTitleVar;
 typedef struct SceneFileVar SceneFileVar;
 typedef struct SceneFieldVar SceneFieldVar;
 typedef struct SceneBattleVar SceneBattleVar;
+typedef struct SaveData SaveData;
 typedef struct GameVar GameVar;
 
 #endif

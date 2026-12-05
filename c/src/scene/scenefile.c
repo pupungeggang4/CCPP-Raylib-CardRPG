@@ -32,6 +32,7 @@ void sceneFileKeyDown(GameVar* gameVar) {
     else if (IsKeyPressed(KEY_D) || IsKeyPressed(KEY_RIGHT)) sceneVar->selected = (sceneVar->selected + 1) % 3;
     else if (IsKeyPressed(KEY_ENTER)) {
         gameVar->sceneNext = S_FIELD;
+        gameVar->selectedSave = sceneVar->selected;
     }
 }
 
@@ -40,6 +41,7 @@ void sceneFileMouseUp(GameVar* gameVar, Vector2 pos, int button) {
         for (int i = 0; i < 3; i++) {
             if (CheckCollisionPointRec(pos, uiFile.buttonFile[i])) {
                 gameVar->sceneNext = S_FIELD;
+                gameVar->selectedSave = i;
             }
         }
     }

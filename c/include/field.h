@@ -29,6 +29,7 @@ struct FieldPlayer {
 struct Field {
     Rectangle camera;
     FieldEntity entityList[128];
+    FieldEntity monsterList[128];
     FieldPlayer player;
 };
 

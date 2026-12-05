@@ -2,8 +2,9 @@
 #include "gamevar.h"
 
 #include "asset.h"
-#include "field.h"
 
+#include "save.h"
+#include "field.h"
 #include "fieldhandler.h"
 #include "scene.h"
 
@@ -27,6 +28,9 @@ void gameInit(GameVar* gameVar) {
     Camera2D tempCamera = {0}; gameVar->camera = tempCamera;
 
     assetLoad(&asset);
+    saveInit(gameVar);
+    saveRead(gameVar);
+
     fieldInit(gameVar, &gameVar->field);
     gameVar->scene = S_TITLE;
 }
@@ -68,7 +72,7 @@ void gameInputHandle(GameVar* gameVar) {
     if (IsKeyPressed(KEY_W) || IsKeyPressed(KEY_UP)) gameVar->keyPressed[UP] = TRUE;
     if (IsKeyPressed(KEY_S) || IsKeyPressed(KEY_DOWN)) gameVar->keyPressed[DOWN] = TRUE;
     if (IsKeyReleased(KEY_A) || IsKeyReleased(KEY_LEFT)) gameVar->keyPressed[LEFT] = FALSE;
-    if (IsKeyReleased(KEY_S) || IsKeyReleased(KEY_RIGHT)) gameVar->keyPressed[RIGHT] = FALSE;
+    if (IsKeyReleased(KEY_D) || IsKeyReleased(KEY_RIGHT)) gameVar->keyPressed[RIGHT] = FALSE;
     if (IsKeyReleased(KEY_W) || IsKeyReleased(KEY_UP)) gameVar->keyPressed[UP] = FALSE;
     if (IsKeyReleased(KEY_S) || IsKeyReleased(KEY_DOWN)) gameVar->keyPressed[DOWN] = FALSE;
 

@@ -56,6 +56,7 @@ void sceneFieldKeyDown(GameVar* gameVar) {
         }
         if (gameVar->state == ST_NORMAL) {
             if (IsKeyPressed(KEY_I)) gameVar->state = ST_INVENTORY;
+            else if (IsKeyPressed(KEY_E)) playerInteract(gameVar, &gameVar->field);
         } else if (gameVar->state == ST_INVENTORY) {
             sceneInventoryKeyDown(gameVar);
         }

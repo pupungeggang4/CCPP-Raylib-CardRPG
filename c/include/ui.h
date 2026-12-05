@@ -41,6 +41,15 @@ struct UIMap {
 
 };
 
+struct UIWindowSave {
+    Rectangle rect;
+    Vector2 textTitle;
+    Rectangle buttonYes;
+    Vector2 textYes;
+    Rectangle buttonNo;
+    Vector2 textNo;
+};
+
 struct UIBattle {
 
 };
