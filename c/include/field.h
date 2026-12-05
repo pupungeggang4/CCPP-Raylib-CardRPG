@@ -18,6 +18,12 @@ struct FieldPlayer {
     Vector2i posCell;
     Vector2 pos;
     Vector2 size;
+
+    int moving;
+    float speed;
+    float movedDistance;
+    int movingDirection;
+    int facing;
 };
 
 struct Field {
@@ -25,5 +31,7 @@ struct Field {
     FieldEntity entityList[128];
     FieldPlayer player;
 };
+
+extern int direction[4][2];
 
 #endif

@@ -12,7 +12,11 @@ void sceneFieldReady(GameVar* gameVar) {
 }
 
 void sceneFieldUpdate(GameVar* gameVar) {
-
+    if (gameVar->menu == FALSE) {
+        if (gameVar->state == ST_NORMAL) {
+            fieldUpdate(gameVar, &gameVar->field);
+        }
+    }
 }
 
 void sceneFieldRender(GameVar* gameVar) {

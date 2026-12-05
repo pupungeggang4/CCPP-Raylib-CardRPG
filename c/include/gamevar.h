@@ -26,8 +26,9 @@ struct GameVar {
     int running; int width; int height; float aspRatio;
     float dt;
     int scene; int state; int menu; int sceneNext;
-
     Camera2D camera;
+
+    int keyPressed[4]; 
 
     SceneTitleVar sceneTitleVar;
     SceneFileVar sceneFileVar;

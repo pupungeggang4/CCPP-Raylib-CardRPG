@@ -7,6 +7,8 @@
 
 #include "gamevar.h"
 
+int direction[4][2] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+
 void fieldEntityInit(GameVar* gameVar, FieldEntity* entity, Vector2i pos, int type) {
     entity->valid = TRUE;
     entity->posCell = pos;
@@ -35,10 +37,38 @@ void playerInit(GameVar* gameVar, Field* field) {
     FieldPlayer* player = &field->player;
     player->pos.x = 0; player->pos.y = 0;
     player->size.x = 40; player->size.y = 40;
+    player->moving = FALSE; player->movedDistance = 0; player->speed = 200.0f;
 }
 
 void playerUpdate(GameVar* gameVar, Field* field) {
+    playerMove(gameVar, field);
+}
 
+void playerMove(GameVar* gameVar, Field* field) {
+    FieldPlayer *player = &field->player;
+
+    if (player->moving) {
+        player->movedDistance += player->speed * gameVar->dt;
+        player->pos.x += direction[player->movingDirection][0] * player->speed * gameVar->dt;
+        player->pos.y += direction[player->movingDirection][1] * player->speed * gameVar->dt;
+        if (player->movedDistance > 40) {
+            player->moving = FALSE;
+            player->pos.x = player->posCell.x * 40; player->pos.y = player->posCell.y * 40;
+        }
+    }
+    if (!player->moving) {
+        for (int i = 0; i < 4; i++) {
+            if (gameVar->keyPressed[i]) {
+                player->facing = i;
+                // If player can move
+                player->posCell.x += direction[i][0]; player->posCell.y += direction[i][1];
+                player->movingDirection = i;
+                player->moving = TRUE;
+                player->movedDistance = 0;
+                break;
+            }
+        }
+    }
 }
 
 void playerRender(GameVar* gameVar, Field* field) {
@@ -67,7 +97,7 @@ void fieldInit(GameVar* gameVar, Field* field) {
 }
 
 void fieldUpdate(GameVar* gameVar, Field* field) {
-
+    playerUpdate(gameVar, field);
 }
 
 void fieldRender(GameVar* gameVar, Field* field) {

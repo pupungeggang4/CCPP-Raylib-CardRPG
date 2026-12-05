@@ -11,6 +11,7 @@ void fieldEntityRender(GameVar*, Field*, FieldEntity*);
 
 void playerInit(GameVar*, Field*);
 void playerUpdate(GameVar*, Field*);
+void playerMove(GameVar*, Field*);
 void playerRender(GameVar*, Field*);
 
 void fieldInit(GameVar*, Field*);

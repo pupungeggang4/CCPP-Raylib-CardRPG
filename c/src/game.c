@@ -62,6 +62,16 @@ void gameInputHandle(GameVar* gameVar) {
         printf("(%.0f, %.0f)\n", pos.x, pos.y);
         sceneMouseUps[gameVar->scene](gameVar, pos, RIGHT);
     }
+
+    if (IsKeyPressed(KEY_A) || IsKeyPressed(KEY_LEFT)) gameVar->keyPressed[LEFT] = TRUE;
+    if (IsKeyPressed(KEY_D) || IsKeyPressed(KEY_RIGHT)) gameVar->keyPressed[RIGHT] = TRUE;
+    if (IsKeyPressed(KEY_W) || IsKeyPressed(KEY_UP)) gameVar->keyPressed[UP] = TRUE;
+    if (IsKeyPressed(KEY_S) || IsKeyPressed(KEY_DOWN)) gameVar->keyPressed[DOWN] = TRUE;
+    if (IsKeyReleased(KEY_A) || IsKeyReleased(KEY_LEFT)) gameVar->keyPressed[LEFT] = FALSE;
+    if (IsKeyReleased(KEY_S) || IsKeyReleased(KEY_RIGHT)) gameVar->keyPressed[RIGHT] = FALSE;
+    if (IsKeyReleased(KEY_W) || IsKeyReleased(KEY_UP)) gameVar->keyPressed[UP] = FALSE;
+    if (IsKeyReleased(KEY_S) || IsKeyReleased(KEY_DOWN)) gameVar->keyPressed[DOWN] = FALSE;
+
     sceneKeyDowns[gameVar->scene](gameVar);
 }
 
