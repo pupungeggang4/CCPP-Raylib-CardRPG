@@ -36,16 +36,18 @@ void saveRead(GameVar* gameVar) {
 void saveLoad(GameVar* gameVar, int index) {
     FieldPlayer* player = &gameVar->field.player;
     SaveData* save = &gameVar->saveData[index];
-
+    if (!save->valid) {
+        save->valid = TRUE;
+        save->posCell.x = 0; save->posCell.y = 0;
+    }
     player->posCell.x = save->posCell.x; player->posCell.y = save->posCell.y;
     player->pos.x = player->posCell.x * 40; player->pos.y = player->posCell.y * 40;
 }
 
-void saveNew(GameVar *gameVar, int index) {
+void saveDelete(GameVar* gameVar, int index) {
     SaveData* save = &gameVar->saveData[index];
-
-    save->valid = TRUE;
-    save->posCell.x = 0; save->posCell.y = 0;
+    save->valid = FALSE;
+    saveWrite(gameVar);
 }
 
 void saveWrite(GameVar* gameVar) {
@@ -55,7 +57,7 @@ void saveWrite(GameVar* gameVar) {
         FILE *fp = fopen(fileList[i], "w");
         fprintf(fp, "%d\n", save->valid);
         if (save->valid) {
-            fprintf(fp, "%d %d", save->posCell.x, save->posCell.y);
+            fprintf(fp, "%d %d\n", save->posCell.x, save->posCell.y);
         } else {
             fclose(fp);
             continue;

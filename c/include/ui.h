@@ -14,6 +14,7 @@ struct UITitle {
 
 struct UIFile {
     Vector2 textTitle;
+    Rectangle buttonBack;
     Rectangle buttonFile[3];
     Rectangle buttonDelete;
 };
@@ -51,7 +52,7 @@ struct UIWindowSave {
 };
 
 struct UIBattle {
-
+    Rectangle buttonMenu;
 };
 
 struct UIMenuField {
@@ -66,7 +67,16 @@ struct UIMenuField {
 };
 
 struct UIMenuBattle {
-
+    Rectangle rect;
+    Vector2 textPaused;
+    Rectangle buttonResume;
+    Vector2 textResume;
+    Rectangle buttonSurrender;
+    Vector2 textSurrender;
+    Rectangle buttonExit;
+    Vector2 textExit;
+    Rectangle buttonQuit;
+    Vector2 textQuit;
 };
 
 extern UITitle uiTitle;

@@ -1,5 +1,6 @@
 #include "scene.h"
 
+#include "asset.h"
 #include "ui.h"
 #include "render.h"
 #include "save.h"
@@ -7,7 +8,7 @@
 #include "gamevar.h"
 
 void sceneFileReady(GameVar* gameVar) {
-
+    saveRead(gameVar);
 }
 
 void sceneFileUpdate(GameVar* gameVar) {
@@ -17,6 +18,7 @@ void sceneFileUpdate(GameVar* gameVar) {
 void sceneFileRender(GameVar* gameVar) {
     SceneFileVar* sceneVar = &gameVar->sceneFileVar;
     drawText("Select File", uiFile.textTitle, 20, BLACK);
+    drawTexture(asset.texture[T_ARROW_LEFT], uiFile.buttonBack);
 
     for (int i = 0; i < 3; i++) {
         drawRect(uiFile.buttonFile[i], YELLOW);
@@ -34,25 +36,19 @@ void sceneFileKeyDown(GameVar* gameVar) {
     else if (IsKeyPressed(KEY_ENTER)) {
         gameVar->sceneNext = S_FIELD;
         gameVar->selectedSave = sceneVar->selected;
-        if (!gameVar->saveData[gameVar->selectedSave].valid) {
-            saveNew(gameVar, gameVar->selectedSave);
-        } else {
-            saveLoad(gameVar, gameVar->selectedSave);
-        }
+        saveLoad(gameVar, gameVar->selectedSave);
     }
+    else if (IsKeyPressed(KEY_ESCAPE)) gameVar->sceneNext = S_TITLE;
 }
 
 void sceneFileMouseUp(GameVar* gameVar, Vector2 pos, int button) {
     if (button == LEFT) {
+        if (CheckCollisionPointRec(pos, uiFile.buttonBack)) gameVar->sceneNext = S_TITLE;
         for (int i = 0; i < 3; i++) {
             if (CheckCollisionPointRec(pos, uiFile.buttonFile[i])) {
                 gameVar->sceneNext = S_FIELD;
                 gameVar->selectedSave = i;
-                if (!gameVar->saveData[gameVar->selectedSave].valid) {
-                    saveNew(gameVar, gameVar->selectedSave);
-                } else {
-                    saveLoad(gameVar, gameVar->selectedSave);
-                }
+                saveLoad(gameVar, gameVar->selectedSave);
             }
         }
     }

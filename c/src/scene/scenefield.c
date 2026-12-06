@@ -8,7 +8,8 @@
 #include "gamevar.h"
 
 void sceneFieldReady(GameVar* gameVar) {
-
+    SceneFieldVar* sceneVar = &gameVar->sceneFieldVar;
+    gameVar->state = ST_NORMAL;
 }
 
 void sceneFieldUpdate(GameVar* gameVar) {

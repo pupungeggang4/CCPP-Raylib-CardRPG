@@ -10,6 +10,7 @@ UITitle uiTitle = {
 
 UIFile uiFile = {
     {20, 20}, // textTitle
+    {740, 20, 40, 40}, // buttonBack
     {{40, 80, 240, 400}, {280, 80, 240, 400}, {520, 80, 240, 400}}, // buttonFile
     {680, 500, 80, 80}, // buttonDelete
 };
@@ -51,4 +52,21 @@ UIMenuField uiMenuField = {
     {180, 320}, // textExit
     {160, 380, 480, 80}, // buttonQuit
     {180, 400}, // textQuit
+};
+
+UIBattle uiBattle = {
+    {740, 20, 40, 40} // buttonMenu
+};
+
+UIMenuBattle uiMenuBattle = {
+    {160, 100, 480, 400}, // rect
+    {180, 120}, // textPaused
+    {160, 180, 480, 80}, // buttonResume
+    {180, 200}, // textResume
+    {160, 260, 480, 80}, // buttonSurrender
+    {180, 280}, // textSurrender
+    {160, 340, 480, 80}, // buttonExit
+    {180, 360}, // textExit
+    {160, 420, 480, 80}, // buttonQuit
+    {180, 440} // textQuit
 };

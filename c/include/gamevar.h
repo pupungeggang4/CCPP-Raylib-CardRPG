@@ -21,6 +21,7 @@ struct SceneFieldVar {
 
 struct SceneBattleVar {
     int selected;
+    int selectedMenu;
 };
 
 struct SaveData {

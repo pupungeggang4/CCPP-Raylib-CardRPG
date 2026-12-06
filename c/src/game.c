@@ -29,7 +29,6 @@ void gameInit(GameVar* gameVar) {
 
     assetLoad(&asset);
     saveInit(gameVar);
-    saveRead(gameVar);
 
     fieldInit(gameVar, &gameVar->field);
     gameVar->scene = S_TITLE;
