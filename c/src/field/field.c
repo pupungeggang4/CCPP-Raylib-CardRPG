@@ -151,25 +151,18 @@ void fieldLoad(GameVar* gameVar, Field* field) {
         int eindex = 0, windex = 0, type = 0;
         while (fgets(line, sizeof(line), fp)) {
             if (sscanf(line, "%s", buf) == 1) {
-                if (!strcmp(buf, "SAVE")) {
+                if (sscanf(line, "%s %d %d", buf, &x, &y) == 3 && !strcmp(buf, "SAVE")) {
                     type = E_SAVE;
-                    if (sscanf(line, "%s %d %d", buf, &x, &y) == 3) {
-                        fieldEntityInit(gameVar, &field->entityList[eindex], (Vector2i){x, y}, type);
-                        eindex += 1;
-                    }
-                } else if (!strcmp(buf, "PORTAL")) {
+                    fieldEntityInit(gameVar, &field->entityList[eindex], (Vector2i){x, y}, type);
+                    eindex += 1;
+                } else if (sscanf(line, "%s %d %d", buf, &x, &y) == 3 && !strcmp(buf, "PORTAL")) {
                     type = E_PORTAL;
-                    if (sscanf(line, "%s %d %d", buf, &x, &y) == 3) {
-                        fieldEntityInit(gameVar, &field->entityList[eindex], (Vector2i){x, y}, type);
-                        eindex += 1;
-                    }
-                } else if (!strcmp(buf, "WALL")) {
-                    if (sscanf(line, "%s %d %d %d %d", buf, &x, &y, &w, &h) == 5) {
-                        printf("GGANG\n");
-                        field->wall[windex].x = x; field->wall[windex].y = y;
-                        field->wall[windex].width = w; field->wall[windex].height = h;
-                        windex += 1;
-                    }
+                    fieldEntityInit(gameVar, &field->entityList[eindex], (Vector2i){x, y}, type);
+                    eindex += 1;
+                } else if (sscanf(line, "%s %d %d %d %d", buf, &x, &y, &w, &h) == 5 && !strcmp(buf, "WALL")) {
+                    field->wall[windex].x = x; field->wall[windex].y = y;
+                    field->wall[windex].width = w; field->wall[windex].height = h;
+                    windex += 1;
                 }
             }
         }
