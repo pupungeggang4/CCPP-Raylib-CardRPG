@@ -26,8 +26,8 @@ void fieldEntityUpdate(GameVar* gameVar, Field* field, FieldEntity* entity) {
 
 void fieldEntityRender(GameVar* gameVar, Field* field, FieldEntity* entity) {
     Rectangle rect = {
-        entity->pos.x - entity->size.x / 2.0f - field->camera.x + field->camera.width / 2.0f,
-        entity->pos.y - entity->size.y / 2.0f - field->camera.y + field->camera.height / 2.0f,
+        entity->pos.x - field->camera.x + field->camera.width / 2.0f - 20,
+        entity->pos.y - field->camera.y + field->camera.height / 2.0f - 20,
         entity->size.x, entity->size.y
     };
     Vector2 clip = {20, 20};
@@ -65,14 +65,26 @@ void playerMove(GameVar* gameVar, Field* field) {
             if (gameVar->keyPressed[i]) {
                 player->facing = i;
                 // If player can move
-                selectedDirection = i;
-                break;
+                Vector2i dest = {
+                    player->posCell.x + direction[i][0],
+                    player->posCell.y + direction[i][1]
+                };
+                if (!playerCollisionCheck(gameVar, field, dest)) {
+                    selectedDirection = i;
+                    break;
+                }
             }
             if (gameVar->mouseDown) {
                 if (CheckCollisionPointRec(mousePos, *moveButton[i])) {
                     // If player can move
-                    selectedDirection = i;
-                    break;
+                    Vector2i dest = {
+                        player->posCell.x + direction[i][0],
+                        player->posCell.y + direction[i][1]
+                    };
+                    if (!playerCollisionCheck(gameVar, field, dest)) {
+                        selectedDirection = i;
+                        break;
+                    }
                 }
             }
         }
@@ -83,6 +95,17 @@ void playerMove(GameVar* gameVar, Field* field) {
             player->movedDistance = 0;
         }
     }
+}
+
+int playerCollisionCheck(GameVar* gameVar, Field* field, Vector2i dest) {
+    FieldPlayer *player = &field->player;
+    for (int i = 0; i < 128; i++) {
+        Recti wall = field->wall[i];
+        if (dest.x >= wall.x && dest.x < wall.x + wall.width && dest.y >= wall.y && dest.y < wall.y + wall.height) {
+            return TRUE;
+        }
+    }
+    return FALSE;
 }
 
 void playerInteract(GameVar* gameVar, Field* field) {
@@ -110,11 +133,48 @@ void playerInteract(GameVar* gameVar, Field* field) {
 void playerRender(GameVar* gameVar, Field* field) {
     FieldPlayer* player = &field->player;
     Rectangle rect = {
-        player->pos.x - player->size.x / 2.0f - field->camera.x + field->camera.width / 2.0f,
-        player->pos.y - player->size.y / 2.0f - field->camera.y + field->camera.height / 2.0f,
+        player->pos.x - field->camera.x + field->camera.width / 2.0f - 20,
+        player->pos.y - field->camera.y + field->camera.height / 2.0f - 20,
         player->size.x, player->size.y
     };
     drawRect(rect, BLUE);
+}
+
+void fieldLoad(GameVar* gameVar, Field* field) {
+    FILE* fp = fopen("data/world.dat", "r");
+    if (!fp) {
+        printf("Cannot open data!\n");
+        gameVar->running = FALSE;
+    } else {
+        char line[64]; char buf[16];
+        int x = 0, y = 0, w = 0, h = 0;
+        int eindex = 0, windex = 0, type = 0;
+        while (fgets(line, sizeof(line), fp)) {
+            if (sscanf(line, "%s", buf) == 1) {
+                if (!strcmp(buf, "SAVE")) {
+                    type = E_SAVE;
+                    if (sscanf(line, "%s %d %d", buf, &x, &y) == 3) {
+                        fieldEntityInit(gameVar, &field->entityList[eindex], (Vector2i){x, y}, type);
+                        eindex += 1;
+                    }
+                } else if (!strcmp(buf, "PORTAL")) {
+                    type = E_PORTAL;
+                    if (sscanf(line, "%s %d %d", buf, &x, &y) == 3) {
+                        fieldEntityInit(gameVar, &field->entityList[eindex], (Vector2i){x, y}, type);
+                        eindex += 1;
+                    }
+                } else if (!strcmp(buf, "WALL")) {
+                    if (sscanf(line, "%s %d %d %d %d", buf, &x, &y, &w, &h) == 5) {
+                        printf("GGANG\n");
+                        field->wall[windex].x = x; field->wall[windex].y = y;
+                        field->wall[windex].width = w; field->wall[windex].height = h;
+                        windex += 1;
+                    }
+                }
+            }
+        }
+        fclose(fp);
+    }
 }
 
 void fieldInit(GameVar* gameVar, Field* field) {
@@ -122,16 +182,15 @@ void fieldInit(GameVar* gameVar, Field* field) {
     field->camera.width = 800; field->camera.height = 600;
 
     playerInit(gameVar, field);
-
     for (int i = 0; i < 128; i++) {
         FieldEntity entity = {0};
         field->entityList[i] = entity;
         FieldEntity monster = {0};
         field->monsterList[i] = monster;
+        Recti wall = {0};
+        field->wall[i] = wall;
     }
-    fieldEntityInit(gameVar, &field->entityList[0], (Vector2i){-5, 0}, E_PORTAL);
-    fieldEntityInit(gameVar, &field->entityList[1], (Vector2i){5, 0}, E_SAVE);
-    fieldEntityInit(gameVar, &field->monsterList[0], (Vector2i){0, -5}, E_MONSTER);
+    fieldLoad(gameVar, field);
 }
 
 void fieldUpdate(GameVar* gameVar, Field* field) {
@@ -148,6 +207,14 @@ void fieldRender(GameVar* gameVar, Field* field) {
         if (field->monsterList[i].valid) {
             fieldEntityRender(gameVar, field, &field->monsterList[i]);
         }
+    }
+    for (int i = 0; i < 128; i++) {
+        Rectangle rect = {
+            field->wall[i].x * 40 - field->camera.x + field->camera.width / 2.0f - 20,
+            field->wall[i].y * 40 - field->camera.y + field->camera.height / 2.0f - 20,
+            field->wall[i].width * 40, field->wall[i].height * 40
+        };
+        drawRect(rect, GREEN);
     }
     playerRender(gameVar, field);
 }

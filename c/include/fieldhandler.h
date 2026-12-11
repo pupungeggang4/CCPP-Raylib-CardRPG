@@ -14,8 +14,10 @@ void playerUpdate(GameVar*, Field*);
 void playerMove(GameVar*, Field*);
 void playerInteract(GameVar*, Field*);
 void playerRender(GameVar*, Field*);
+int playerCollisionCheck(GameVar*, Field*, Vector2i);
 
 void fieldInit(GameVar*, Field*);
+void fieldLoad(GameVar*, Field*);
 void fieldUpdate(GameVar*, Field*);
 void fieldRender(GameVar*, Field*);
 

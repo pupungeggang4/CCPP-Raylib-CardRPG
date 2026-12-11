@@ -12,6 +12,7 @@ enum TextureName {
 enum EntityType {E_PORTAL = 1, E_SAVE, E_MONSTER};
 
 enum Element {EL_FIRE, EL_WATER, EL_WIND, EL_EARTH, EL_LIGHT, EL_DARK, EL_GRASS, EL_NORMAL};
+enum SeqType {SE_DMG, SE_HEAL, SE_SUMMON};
 
 enum SceneName {S_TITLE, S_FILE, S_FIELD, S_BATTLE};
 enum SceneStateName {ST_NORMAL, ST_INVENTORY, ST_MAP, ST_SAVE};

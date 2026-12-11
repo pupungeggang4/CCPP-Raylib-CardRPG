@@ -5,6 +5,8 @@
 #include "types.h"
 
 struct Seq {
+    int type;
+    int factor[16];
 };
 
 struct Effect {
@@ -19,12 +21,13 @@ struct Unit {
     int valid;
     int id; int energy;
     int attack; int hp; int hpMax; int armor;
-
-
+    int effect[16];
 };
 
 struct Card {
-    
+    int cost[16];
+    int type; int attack; int life;
+    Seq sequence;
 };
 
 struct BattlePlayer {
@@ -39,6 +42,7 @@ struct BattlePlayer {
 };
 
 struct Battle {
+    int monsterID;
     BattlePlayer player[2];
 };
 
