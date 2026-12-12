@@ -30,8 +30,13 @@ UIField uiField = {
 };
 
 UIInventory uiInventory = {
-    {40, 40, 720, 520}, // rect
-    {720, 40, 40, 40}, // buttonClose
+    {80, 40, 640, 520}, // rect
+    {680, 40, 40, 40}, // buttonClose
+};
+
+UIMap uiMap = {
+    {80, 40, 640, 520}, // rect
+    {680, 40, 40, 40}, // buttonClose
 };
 
 UIWindowSave uiWindowSave = {

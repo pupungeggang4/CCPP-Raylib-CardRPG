@@ -40,7 +40,7 @@ struct UIInventory {
 
 struct UIMap {
     Rectangle rect;
-    Rectangle buttonClose
+    Rectangle buttonClose;
 };
 
 struct UIWindowSave {

@@ -42,6 +42,7 @@ void sceneFieldRender(GameVar* gameVar) {
 
     if (gameVar->state == ST_INVENTORY) sceneInventoryRender(gameVar);
     else if (gameVar->state == ST_SAVE) sceneWindowSaveRender(gameVar);
+    else if (gameVar->state == ST_MAP) sceneMapRender(gameVar);
     if (gameVar->menu) sceneMenuFieldRender(gameVar);
 }
 
@@ -58,11 +59,14 @@ void sceneFieldKeyDown(GameVar* gameVar) {
         }
         if (gameVar->state == ST_NORMAL) {
             if (IsKeyPressed(KEY_I)) gameVar->state = ST_INVENTORY;
+            else if (IsKeyPressed(KEY_M)) gameVar->state = ST_MAP;
             else if (IsKeyPressed(KEY_E)) playerInteract(gameVar, &gameVar->field);
         } else if (gameVar->state == ST_INVENTORY) {
             sceneInventoryKeyDown(gameVar);
         } else if (gameVar->state == ST_SAVE) {
             sceneWindowSaveKeyDown(gameVar);
+        } else if (gameVar->state == ST_MAP) {
+            sceneMapKeyDown(gameVar);
         }
     }
 }
@@ -76,11 +80,14 @@ void sceneFieldMouseUp(GameVar* gameVar, Vector2 pos, int button) {
             if (CheckCollisionPointRec(pos, uiField.buttonMenu)) gameVar->menu = TRUE;
             if (gameVar->state == ST_NORMAL) {
                 if (CheckCollisionPointRec(pos, uiField.buttonInventory)) gameVar->state = ST_INVENTORY;
+                else if (CheckCollisionPointRec(pos, uiField.buttonMap)) gameVar->state = ST_MAP;
                 else if (CheckCollisionPointRec(pos, uiField.buttonInteract)) playerInteract(gameVar, &gameVar->field);
             } else if (gameVar->state == ST_INVENTORY) {
                 sceneInventoryMouseUp(gameVar, pos, button);
             } else if (gameVar->state == ST_SAVE) {
                 sceneWindowSaveMouseUp(gameVar, pos, button);
+            } else if (gameVar->state == ST_MAP) {
+                sceneMapMouseUp(gameVar, pos, button);
             }
         }
     }
