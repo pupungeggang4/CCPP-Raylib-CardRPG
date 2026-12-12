@@ -39,7 +39,8 @@ struct UIInventory {
 };
 
 struct UIMap {
-
+    Rectangle rect;
+    Rectangle buttonClose
 };
 
 struct UIWindowSave {
@@ -53,6 +54,7 @@ struct UIWindowSave {
 
 struct UIBattle {
     Rectangle buttonMenu;
+    Rectangle buttonClose;
 };
 
 struct UIMenuField {
