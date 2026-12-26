@@ -10,20 +10,18 @@
 
 void gameInit(GameVar* gameVar) {
     gameVar->width = 800; gameVar->height = 600; gameVar->aspRatio = 0.75;
-    SetConfigFlags(FLAG_VSYNC_HINT);
-    InitWindow(gameVar->width, gameVar->height, "Card RPG");
+    gameVar->fullscreen = TRUE;
     #ifndef __APPLE__
-    int mWidth = GetMonitorWidth(0); int mHeight = GetMonitorHeight(0);
-    int wWidth, wHeight;
-    if (mWidth * gameVar->aspRatio > mHeight) {
-        wHeight = (int)(mHeight * 0.8); wWidth = (int)(wHeight / gameVar->aspRatio);
-    } else {
-        wWidth = (int)(mWidth * 0.8); wHeight = (int)(wWidth * gameVar->aspRatio);
-    }
-    SetWindowSize(wWidth, wHeight);
-    SetWindowPosition((mWidth - wWidth) / 2, (mHeight - wHeight) / 2);
+    SetConfigFlags(FLAG_VSYNC_HINT);
+    #else
+    SetConfigFlags(FLAG_WINDOW_HIDPI | FLAG_VSYNC_HINT);
     #endif
-    SetExitKey(KEY_NULL);
+    InitWindow(gameVar->width, gameVar->height, "Card RPG");
+    gameVar->camera.zoom = 1.0f;
+    ToggleBorderlessWindowed();
+    gameToggleMode(gameVar);
+
+    SetExitKey(KEY_F10);
     gameVar->running = TRUE;
     Camera2D tempCamera = {0}; gameVar->camera = tempCamera;
 
@@ -36,6 +34,7 @@ void gameInit(GameVar* gameVar) {
 
 void gameLoop(GameVar* gameVar) {
     gameVar->camera.zoom = (float)(GetRenderWidth()) / gameVar->width;
+    //printf("%f\n", gameVar->camera.zoom);
     gameVar->dt = GetFrameTime();
     gameInputHandle(gameVar);
 
@@ -56,6 +55,8 @@ void gameLoop(GameVar* gameVar) {
 }
 
 void gameInputHandle(GameVar* gameVar) {
+    if (IsKeyPressed(KEY_F11)) gameToggleMode(gameVar);
+
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
         Vector2 pos = Vector2Scale(GetMousePosition(), 1 / gameVar->camera.zoom);
         printf("(%.0f, %.0f)\n", pos.x, pos.y);
@@ -84,4 +85,34 @@ void gameInputHandle(GameVar* gameVar) {
 void gameEnd() {
     assetDispose(&asset);
     CloseWindow();
+}
+
+void gameToggleMode(GameVar* gameVar) {
+    gameVar->fullscreen = 1 - gameVar->fullscreen;
+
+    int width, height;
+    int monitor = GetCurrentMonitor();
+    int mWidth = GetMonitorWidth(monitor);
+    int mHeight = GetMonitorHeight(monitor);
+
+    if (gameVar->fullscreen) {
+        if (mWidth * gameVar->aspRatio > mHeight) {
+            height = mHeight; width = height / gameVar->aspRatio;
+        } else {
+            width = mWidth; height = width * gameVar->aspRatio;
+        }
+        int posX = (mWidth - width) / 2; int posY = (mHeight - height) / 2;
+        ToggleBorderlessWindowed();
+        SetWindowSize(width, height);
+        SetWindowPosition(posX, posY);
+        gameVar->camera.zoom = (float)width / gameVar->width;
+    } else {
+        ToggleBorderlessWindowed();
+        width = gameVar->width;
+        height = gameVar->height;
+        int posX = (mWidth - width) / 2; int posY = (mHeight - height) / 2;
+        SetWindowSize(width, height);
+        SetWindowPosition(posX, posY);
+        gameVar->camera.zoom = (float)width / gameVar->width;
+    }
 }
