@@ -10,20 +10,19 @@
 
 void gameInit(GameVar* gameVar) {
     gameVar->width = 800; gameVar->height = 600; gameVar->aspRatio = 0.75;
-    gameVar->fullscreen = TRUE;
+    gameVar->fullscreen = FALSE;
+    gameVar->running = TRUE;
+    Camera2D tempCamera = {0}; gameVar->camera = tempCamera;
+
     #ifndef __APPLE__
     SetConfigFlags(FLAG_WINDOW_HIGHDPI | FLAG_VSYNC_HINT);
     #else
     SetConfigFlags(FLAG_VSYNC_HINT);
     #endif
     InitWindow(gameVar->width, gameVar->height, "Card RPG");
-    gameVar->camera.zoom = 1.0f;
-    ToggleBorderlessWindowed();
-    gameToggleMode(gameVar);
+    gameSetMode(gameVar);
 
     SetExitKey(KEY_F10);
-    gameVar->running = TRUE;
-    Camera2D tempCamera = {0}; gameVar->camera = tempCamera;
 
     assetLoad(&asset);
     saveInit(gameVar);
@@ -33,8 +32,6 @@ void gameInit(GameVar* gameVar) {
 }
 
 void gameLoop(GameVar* gameVar) {
-    gameVar->camera.zoom = (float)(GetRenderWidth()) / gameVar->width;
-    //printf("%f\n", gameVar->camera.zoom);
     gameVar->dt = GetFrameTime();
     gameInputHandle(gameVar);
 
@@ -55,17 +52,22 @@ void gameLoop(GameVar* gameVar) {
 }
 
 void gameInputHandle(GameVar* gameVar) {
-    if (IsKeyPressed(KEY_F11)) gameToggleMode(gameVar);
+    if (IsKeyPressed(KEY_F11)) {
+        gameVar->fullscreen = 1 - gameVar->fullscreen;
+        gameSetMode(gameVar);
+    }
 
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-        Vector2 pos = Vector2Scale(GetMousePosition(), 1 / gameVar->camera.zoom);
-        printf("(%.0f, %.0f)\n", pos.x, pos.y);
+        Vector2 mouse = Vector2Multiply(GetMousePosition(), GetWindowScaleDPI());
+        Vector2 pos = GetScreenToWorld2D(mouse, gameVar->camera);
+        printf("(%.0f, %.0f)\n", mouse.x, mouse.y);
         sceneMouseUps[gameVar->scene](gameVar, pos, LEFT);
         gameVar->mouseDown = TRUE;
     }
     if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) gameVar->mouseDown = FALSE;
     if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
-        Vector2 pos = Vector2Scale(GetMousePosition(), 1 / gameVar->camera.zoom);
+        Vector2 mouse = Vector2Multiply(GetMousePosition(), GetWindowScaleDPI());
+        Vector2 pos = GetScreenToWorld2D(mouse, gameVar->camera);
         printf("(%.0f, %.0f)\n", pos.x, pos.y);
         sceneMouseUps[gameVar->scene](gameVar, pos, RIGHT);
     }
@@ -87,32 +89,24 @@ void gameEnd() {
     CloseWindow();
 }
 
-void gameToggleMode(GameVar* gameVar) {
-    gameVar->fullscreen = 1 - gameVar->fullscreen;
-
+void gameSetMode(GameVar* gameVar) {
     int width, height;
     int monitor = GetCurrentMonitor();
-    int mWidth = GetMonitorWidth(monitor);
-    int mHeight = GetMonitorHeight(monitor);
+    int screenWidth = GetMonitorWidth(monitor);
+    int screenHeight = GetMonitorHeight(monitor);
 
     if (gameVar->fullscreen) {
-        if (mWidth * gameVar->aspRatio > mHeight) {
-            height = mHeight; width = height / gameVar->aspRatio;
-        } else {
-            width = mWidth; height = width * gameVar->aspRatio;
-        }
-        int posX = (mWidth - width) / 2; int posY = (mHeight - height) / 2;
-        SetWindowSize(width, height);
-        SetWindowPosition(posX, posY);
-        gameVar->camera.zoom = (float)width / gameVar->width;
-        ToggleBorderlessWindowed();
+        SetWindowState(FLAG_BORDERLESS_WINDOWED_MODE);
+        height = screenHeight;
+        width = height / gameVar->aspRatio;
+        gameVar->camera.zoom = (float)GetRenderHeight() / gameVar->height;
+        printf("%f\n", gameVar->camera.zoom);
+        gameVar->camera.offset = (Vector2){
+            (screenWidth - width) / 2, (screenHeight - height) / 2
+        };    
     } else {
-        ToggleBorderlessWindowed();
-        width = gameVar->width;
-        height = gameVar->height;
-        int posX = (mWidth - width) / 2; int posY = (mHeight - height) / 2;
-        SetWindowSize(width, height);
-        SetWindowPosition(posX, posY);
-        gameVar->camera.zoom = (float)width / gameVar->width;
+        ClearWindowState(FLAG_BORDERLESS_WINDOWED_MODE);
+        gameVar->camera.offset = (Vector2){0, 0};
+        gameVar->camera.zoom = (float)GetRenderWidth() / gameVar->width;
     }
 }
