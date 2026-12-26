@@ -99,7 +99,7 @@ void gameSetMode(GameVar* gameVar) {
         SetWindowState(FLAG_BORDERLESS_WINDOWED_MODE);
         height = screenHeight;
         width = height / gameVar->aspRatio;
-        gameVar->camera.zoom = (float)GetRenderHeight() / gameVar->height;
+        gameVar->camera.zoom = (float)GetScreenHeight() / gameVar->height;
         printf("%f\n", gameVar->camera.zoom);
         gameVar->camera.offset = (Vector2){
             (screenWidth - width) / 2, (screenHeight - height) / 2
@@ -107,6 +107,6 @@ void gameSetMode(GameVar* gameVar) {
     } else {
         ClearWindowState(FLAG_BORDERLESS_WINDOWED_MODE);
         gameVar->camera.offset = (Vector2){0, 0};
-        gameVar->camera.zoom = (float)GetRenderWidth() / gameVar->width;
+        gameVar->camera.zoom = (float)GetScreenWidth() / gameVar->width;
     }
 }
