@@ -12,9 +12,9 @@ void gameInit(GameVar* gameVar) {
     gameVar->width = 800; gameVar->height = 600; gameVar->aspRatio = 0.75;
     gameVar->fullscreen = TRUE;
     #ifndef __APPLE__
-    SetConfigFlags(FLAG_VSYNC_HINT);
+    SetConfigFlags(FLAG_WINDOW_HIGHDPI | FLAG_VSYNC_HINT);
     #else
-    SetConfigFlags(FLAG_WINDOW_HIDPI | FLAG_VSYNC_HINT);
+    SetConfigFlags(FLAG_VSYNC_HINT);
     #endif
     InitWindow(gameVar->width, gameVar->height, "Card RPG");
     gameVar->camera.zoom = 1.0f;
@@ -102,10 +102,10 @@ void gameToggleMode(GameVar* gameVar) {
             width = mWidth; height = width * gameVar->aspRatio;
         }
         int posX = (mWidth - width) / 2; int posY = (mHeight - height) / 2;
-        ToggleBorderlessWindowed();
         SetWindowSize(width, height);
         SetWindowPosition(posX, posY);
         gameVar->camera.zoom = (float)width / gameVar->width;
+        ToggleBorderlessWindowed();
     } else {
         ToggleBorderlessWindowed();
         width = gameVar->width;
