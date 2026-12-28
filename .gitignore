@@ -73,7 +73,6 @@ dkms.conf
 build/
 buildem/
 release/
-save/
 
 # Etc
 .DS_Store
