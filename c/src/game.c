@@ -10,8 +10,7 @@
 
 void gameInit(GameVar* gameVar) {
     gameVar->width = 800; gameVar->height = 600; gameVar->aspRatio = 0.75;
-    gameVar->fullscreen = FALSE;
-    gameVar->running = TRUE;
+    gameVar->fullscreen = FALSE; gameVar->running = TRUE;
     Camera2D tempCamera = {0}; gameVar->camera = tempCamera;
 
     #ifndef __APPLE__
@@ -33,6 +32,7 @@ void gameInit(GameVar* gameVar) {
 
 void gameLoop(GameVar* gameVar) {
     gameVar->dt = GetFrameTime();
+    gameSetMode(gameVar);
     gameInputHandle(gameVar);
 
     sceneUpdates[gameVar->scene](gameVar);
@@ -54,7 +54,7 @@ void gameLoop(GameVar* gameVar) {
 void gameInputHandle(GameVar* gameVar) {
     if (IsKeyPressed(KEY_F11)) {
         gameVar->fullscreen = 1 - gameVar->fullscreen;
-        gameSetMode(gameVar);
+        ToggleBorderlessWindowed();
     }
 
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
@@ -90,22 +90,18 @@ void gameEnd() {
 }
 
 void gameSetMode(GameVar* gameVar) {
-    int width, height;
-    int monitor = GetCurrentMonitor();
-    int screenWidth = GetMonitorWidth(monitor);
-    int screenHeight = GetMonitorHeight(monitor);
-
     if (gameVar->fullscreen) {
-        SetWindowState(FLAG_BORDERLESS_WINDOWED_MODE);
-        height = screenHeight;
-        width = height / gameVar->aspRatio;
-        gameVar->camera.zoom = (float)GetScreenHeight() / gameVar->height;
-        printf("%f\n", gameVar->camera.zoom);
-        gameVar->camera.offset = (Vector2){
-            (screenWidth - width) / 2, (screenHeight - height) / 2
-        };    
+        int width = GetRenderWidth(); int height = GetRenderHeight();
+        if (width * gameVar->aspRatio > height) {
+            gameVar->camera.zoom = (float)height / gameVar->height;
+            int sWidth = height / gameVar->aspRatio;
+            gameVar->camera.offset = (Vector2){(width - sWidth) / 2.0f, 0};
+        } else {
+            gameVar->camera.zoom = (float)width / gameVar->width;
+            int sHeight = width * gameVar->aspRatio;
+            gameVar->camera.offset = (Vector2){0, (height - sHeight) / 2.0f};
+        }   
     } else {
-        ClearWindowState(FLAG_BORDERLESS_WINDOWED_MODE);
         gameVar->camera.offset = (Vector2){0, 0};
         gameVar->camera.zoom = (float)GetScreenWidth() / gameVar->width;
     }
