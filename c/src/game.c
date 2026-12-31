@@ -52,7 +52,7 @@ void gameLoop(GameVar* gameVar) {
 }
 
 void gameInputHandle(GameVar* gameVar) {
-    if (IsKeyPressed(KEY_F11)) {
+    if (IsKeyPressed(KEY_F)) {
         gameVar->fullscreen = 1 - gameVar->fullscreen;
         ToggleBorderlessWindowed();
     }
